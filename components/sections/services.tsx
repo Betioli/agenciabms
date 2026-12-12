@@ -164,6 +164,7 @@ export function ServicesSection() {
                     <ScrambleLinkButton
                       btnText="Me chama no WhatsApp"
                       href={WHATSAPP_URL}
+                      linkProps={{target: "_blank", rel: "noopener noreferrer"}}
                       hoverColor="#FFFFFF"
                       showArrow
                       className="chanfro min-h-[44px] w-full justify-center bg-[#FD0002] px-6 py-3 font-normal uppercase text-white transition-colors hover:bg-[#B30715] hover:!text-white sm:w-auto"
@@ -221,6 +222,7 @@ export function ServicesSection() {
                     <ScrambleLinkButton
                       btnText="Me chama no WhatsApp"
                       href={WHATSAPP_URL}
+                      linkProps={{target: "_blank", rel: "noopener noreferrer"}}
                       hoverColor="#FFFFFF"
                       showArrow
                       className="chanfro min-h-[44px] w-full justify-center bg-[#FD0002] px-6 py-3 font-normal uppercase text-white transition-colors hover:bg-[#B30715] hover:!text-white sm:w-auto"
@@ -259,6 +261,7 @@ export function ServicesSection() {
               <ScrambleLinkButton
                 btnText="Me chama no WhatsApp"
                 href={WHATSAPP_URL}
+                linkProps={{target: "_blank", rel: "noopener noreferrer"}}
                 hoverColor="#FFFFFF"
                 showArrow
                 className="chanfro min-h-[44px] w-full justify-center bg-[#FD0002] px-6 py-3 font-normal text-white transition-colors hover:bg-[#B30715] hover:!text-white sm:w-auto"

@@ -15,8 +15,8 @@ export default async function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#1E242D] bg-[#101319] px-4 py-12 text-center md:py-16">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:gap-8">
+    <footer className="border-t border-[#1E242D] bg-[#000000] px-4 py-12 text-center md:py-16">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:gap-2">
         <p className="font-heading text-2xl font-bold text-[#474F61]">BMS</p>
 
         <nav aria-label="Navegação do rodapé" className="w-full">
