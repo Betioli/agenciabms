@@ -1,9 +1,24 @@
 "use client";
 
+import {useLayoutEffect, useRef} from "react";
 import {motion, useReducedMotion, type MotionProps} from "framer-motion";
+import gsap from "gsap";
+import {SplitText} from "gsap/SplitText";
 import {ScrambleLinkButton} from "@/components/ui/scramble-link-button";
 import {WhatsappIcon} from "@/components/ui/whatsapp-icon";
 import {WHATSAPP_URL} from "@/lib/constants";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(SplitText);
+}
+
+const FIND_ALL_ORDER = "etaoinshrdlucmfwypvbgkjqxz";
+const FIND_ALL_SETTINGS = {
+  small: {size: 20, first: 0.12, last: 0.04},
+  big: {size: 80, first: 0.22, last: 0.1},
+  scan: 0.006,
+  hold: 0.08,
+};
 
 const INSTAGRAM_URL = "https://instagram.com/bms_trafego";
 
@@ -22,6 +37,109 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-
 
 export function CtaFooterContent({year}: {year: number}) {
   const shouldReduce = useReducedMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    const heading = headingRef.current;
+    if (!heading || shouldReduce) return;
+
+    heading.dataset.effect = "find-all";
+    const splits = Array.from(heading.querySelectorAll<HTMLElement>("[data-line]"), (line) =>
+      SplitText.create(line, {
+        type: "words, chars",
+        wordsClass: "word",
+        charsClass: "char",
+      }),
+    );
+    const chars = splits.flatMap((split) => split.chars);
+    const matches = new Map<string, Element[]>();
+
+    chars.forEach((char) => {
+      const key = char.textContent?.toLowerCase() ?? "";
+      if (!matches.has(key)) matches.set(key, []);
+      matches.get(key)?.push(char);
+    });
+
+    const rank = (key: string) => {
+      const index = FIND_ALL_ORDER.indexOf(key);
+      return index < 0 ? FIND_ALL_ORDER.length : index;
+    };
+    const searches = [...matches.values()].sort((a, b) => {
+      const byFrequency = b.length - a.length;
+      if (byFrequency !== 0) return byFrequency;
+      return rank(a[0].textContent?.toLowerCase() ?? "") - rank(b[0].textContent?.toLowerCase() ?? "");
+    });
+
+    let timeline: gsap.core.Timeline | undefined;
+    const reset = () => {
+      timeline?.kill();
+      timeline = undefined;
+      chars.forEach((char) => {
+        char.classList.remove("is-match");
+        gsap.set(char, {clearProps: "opacity"});
+      });
+    };
+
+    const play = () => {
+      reset();
+      const activeTimeline = gsap.timeline();
+      timeline = activeTimeline;
+
+      const em = parseFloat(getComputedStyle(heading).fontSize);
+      const pace = (key: "first" | "last") =>
+        gsap.utils.mapRange(
+          FIND_ALL_SETTINGS.small.size,
+          FIND_ALL_SETTINGS.big.size,
+          FIND_ALL_SETTINGS.small[key],
+          FIND_ALL_SETTINGS.big[key],
+          gsap.utils.clamp(FIND_ALL_SETTINGS.small.size, FIND_ALL_SETTINGS.big.size, em),
+        );
+      const first = pace("first");
+      const last = pace("last");
+      let time = 0;
+
+      searches.forEach((group, index) => {
+        group.forEach((char, order) => {
+          const at = time + order * FIND_ALL_SETTINGS.scan;
+          activeTimeline
+            .call(
+              () => {
+                gsap.set(char, {opacity: 1});
+                char.classList.add("is-match");
+              },
+              [],
+              at,
+            )
+            .call(() => char.classList.remove("is-match"), [], at + FIND_ALL_SETTINGS.hold);
+        });
+
+        const share = searches.length > 1 ? index / (searches.length - 1) : 1;
+        time += first + (last - first) * share;
+      });
+    };
+
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      play();
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer?.disconnect();
+          play();
+        },
+        {threshold: 0.3},
+      );
+      observer.observe(heading);
+    }
+
+    return () => {
+      observer?.disconnect();
+      reset();
+      splits.forEach((split) => split.revert());
+      delete heading.dataset.effect;
+    };
+  }, [shouldReduce]);
 
   // Fade + translateY, 0.8s, ease-out. Com reduced-motion: visível desde o início.
   const reveal = (delay: number): MotionProps =>
@@ -39,17 +157,22 @@ export function CtaFooterContent({year}: {year: number}) {
       {/* ── CTA ─────────────────────────────────────────────────── */}
       <div className="flex flex-1 flex-col items-center justify-center pt-28 text-center md:pt-32">
         <motion.h2
-          className="max-w-4xl text-balance text-4xl font-semibold leading-tight text-white md:text-6xl"
+          ref={headingRef}
+          className="max-w-4xl uppercase text-balance text-4xl font-bold leading-tight text-white md:text-6xl"
+          aria-label="Seu cliente está te procurando agora. Vamos fazer ele te achar?"
           style={{
             fontFamily: "var(--font-familjen)",
             textShadow: TEXT_SHADOW,
           }}
           {...reveal(0.2)}>
-          Seu cliente está procurando agora. Vamos fazer ele te{" "}
-          <span style={{fontFamily: "var(--font-bespoke)", color: "#FD0002"}}>achar?</span>
+          <span data-line>Seu cliente está te procurando agora.</span>
+          <br />
+          <span data-line>
+            Vamos fazer ele te <span style={{fontFamily: "var(--font-bespoke)", color: "#FD0002"}}>achar?</span>
+          </span>
         </motion.h2>
 
-        <motion.p
+        {/* <motion.p
           className="mt-6 max-w-xl text-base text-white/70 md:text-lg"
           style={{
             fontFamily: "var(--font-chillax)",
@@ -57,7 +180,7 @@ export function CtaFooterContent({year}: {year: number}) {
           }}
           {...reveal(0.4)}>
           Me chama no WhatsApp e eu te explico como funciona para o seu tipo de negócio.
-        </motion.p>
+        </motion.p> */}
 
         {/* text-white no wrapper: o botão usa text-inherit */}
         <motion.div className="mt-10 text-white" {...reveal(0.6)}>

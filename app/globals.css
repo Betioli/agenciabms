@@ -114,3 +114,22 @@ h2 {
     animation: none;
   }
 }
+
+/* ─── CTA footer: efeito GSAP "Find All" ─────────────────── */
+[data-effect="find-all"] {
+  --find-all-ink: #101319;
+  --find-all-accent: #FD0002;
+}
+
+[data-effect="find-all"] .char {
+  opacity: 0;
+  transition:
+    background-color 0.45s ease-out,
+    color 0.45s ease-out;
+}
+
+[data-effect="find-all"] .char.is-match {
+  color: var(--find-all-ink);
+  background-color: var(--find-all-accent);
+  transition: none;
+}
