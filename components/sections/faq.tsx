@@ -50,19 +50,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-[#181A20]"
-      style={{
-        backgroundImage: "radial-gradient(ellipse 90% 70% at 50% 0%, #262932 0%, #1B1D24 55%, #121419 100%)",
-      }}>
-      {/* Textura matte sutil (fundo cinza fosco, sem card elevado) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.025]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        }}
-      />
-
+      className="relative isolate scroll-mt-24 overflow-hidden bg-transparent">
       {/* ── Suporte (Calha) + Cabo e Tomada ancorados exatamente na barra física de LED ── */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-col items-center">
         {/* Cabo orgânico + Tomada fixada na borda superior da seção */}
@@ -95,11 +83,11 @@ export default function FaqSection() {
       </div>
 
       {/* LampContainer 100% original (mix-blend-screen funde o fundo preto da luz ao cinza sem recorte quadrado) */}
-      <LampContainer className="mix-blend-screen">
+      <LampContainer className="z-10 bg-transparent">
         <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-[250px] md:px-8">
           <header className="text-center">
-            <h2 className="font-accent uppercase text-2xl font-bold text-white md:text-5xl">Perguntas frequentes</h2>
-            <p className="mt-3 font-body text-base text-white/70">
+            <h2 className="font-accent uppercase text-2xl font-bold text-white/88 md:text-5xl">Perguntas frequentes</h2>
+            <p className="mt-3 font-body text-base text-white/55">
               Dúvidas que todo dono de negócio tem antes de começar.
             </p>
           </header>
@@ -111,12 +99,12 @@ export default function FaqSection() {
                 value={value}
                 className={`border-white/15 ${index === questions.length - 1 ? "border-b-0" : "border-b"}`}>
                 <AccordionTrigger
-                  className="font-body text-white transition-colors duration-200 hover:text-white data-[state=open]:text-white [&>svg]:text-white/60"
+                  className="font-body text-white/88 transition-colors duration-200 hover:text-white data-[state=open]:text-white/88 [&>svg]:text-white/55"
                   style={{fontSize: "15px", fontWeight: 400}}>
                   {question}
                 </AccordionTrigger>
                 <AccordionContent
-                  className="pb-4 font-body text-sm text-white/70 md:text-base"
+                  className="pb-4 font-body text-sm text-white/55 md:text-base"
                   style={{fontSize: "12px", fontWeight: 300}}>
                   {answer}
                 </AccordionContent>

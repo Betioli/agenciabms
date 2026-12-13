@@ -15,9 +15,9 @@ export default async function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#1E242D] bg-[#000000] px-4 py-12 text-center md:py-16">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:gap-2">
-        <p className="font-heading text-2xl font-bold text-[#474F61]">BMS</p>
+    <footer className="relative isolate overflow-hidden border-t border-[#1E242D] bg-transparent px-4 py-12 text-center md:py-16">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-6 md:gap-2">
+        <p className="font-heading text-2xl font-bold text-white/88">BMS</p>
 
         <nav aria-label="Navegação do rodapé" className="w-full">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-8">
@@ -25,7 +25,7 @@ export default async function Footer() {
               <li key={href}>
                 <a
                   href={href}
-                  className="font-body text-sm font-medium text-[#474F61] transition-colors duration-200 hover:text-[#7A8CA9] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A8CA9]">
+                  className="font-body text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white/88 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A8CA9]">
                   {label}
                 </a>
               </li>
@@ -39,7 +39,7 @@ export default async function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="flex size-11 items-center justify-center rounded-full text-[#474F61] transition-colors duration-200 hover:text-[#7A8CA9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A8CA9]">
+            className="flex size-11 items-center justify-center rounded-full text-white/55 transition-colors duration-200 hover:text-white/88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A8CA9]">
             <WhatsappIcon aria-hidden="true" size={18} />
           </a>
           <a
@@ -47,7 +47,7 @@ export default async function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="flex size-11 items-center justify-center rounded-full text-[#474F61] transition-colors duration-200 hover:text-[#7A8CA9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A8CA9]">
+            className="flex size-11 items-center justify-center rounded-full text-white/55 transition-colors duration-200 hover:text-white/88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A8CA9]">
             <svg
               aria-hidden="true"
               width="18"
@@ -65,7 +65,7 @@ export default async function Footer() {
           </a>
         </div>
 
-        <p className="font-body text-xs text-[#474F61]">
+        <p className="font-body text-xs text-white/55">
           © {currentYear} BMS — Betioli Solutions Marketing. Todos os direitos reservados.
         </p>
       </div>

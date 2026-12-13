@@ -153,7 +153,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(localBusinessJsonLd)}} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(faqJsonLd)}} />
       </head>
-      <body className="bg-[#101319] text-white antialiased" suppressHydrationWarning>
+      <body className="bg-[#0b0b0b] text-white/88 antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

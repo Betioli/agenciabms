@@ -19,6 +19,17 @@
 
 /* ─── BMS Design Tokens ─────────────────────────────────── */
 :root {
+  --color-bg: #0b0b0b;
+  --bg-light: rgb(200 204 212 / 17%);
+  --bg-light-soft: rgb(200 204 212 / 5%);
+  --bg-shade: rgb(160 170 185 / 6%);
+  --bg-layers:
+    radial-gradient(ellipse at 50% 0%, var(--bg-light) 0%, var(--bg-light-soft) 35%, transparent 60%),
+    radial-gradient(ellipse at 10% 100%, var(--bg-shade) 0%, transparent 50%);
+  --grain-opacity: 0.3;
+  --color-text-primary: rgb(255 255 255 / 88%);
+  --color-text-secondary: rgb(255 255 255 / 55%);
+
   /* Paleta */
   --color-bms-red: #FD0002;
   --color-bms-red-hover: #B30715;
@@ -51,8 +62,7 @@
 
 /* ─── Base rules ─────────────────────────────────────────── */
 html {
-  background-color: #101319;
-  color: white;
+  color: var(--color-text-primary);
   font-family: var(--font-body);
   scroll-behavior: smooth;
 }
@@ -64,16 +74,41 @@ html {
 }
 
 body {
-  background-color: #101319;
-  color: white;
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  background-image: var(--bg-layers);
+  background-repeat: no-repeat;
+}
+
+body::after {
+  background: url("/grain.png") repeat;
+  background-size: 384px;
+  opacity: var(--grain-opacity);
+}
+
 p,
 a {
   font-family: var(--font-body);
+}
+
+p:not([class*="text-"]) {
+  color: var(--color-text-secondary);
 }
 
 h1,
