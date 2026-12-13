@@ -6,7 +6,7 @@ import Jornada from "@/components/sections/jornada";
 import {ServicesSection} from "@/components/sections/services";
 import AboutSection from "@/components/sections/about";
 import FaqSection from "@/components/sections/faq";
-import Footer from "@/components/layout/footer";
+import CtaFooter from "@/components/sections/cta-footer";
 import {Suspense} from "react";
 
 export default function Home() {
@@ -19,9 +19,9 @@ export default function Home() {
       <ServicesSection />
       <AboutSection />
       <FaqSection />
-      <Suspense fallback={<div aria-hidden="true" className="min-h-screen bg-black" />}>
-        <Footer />
-      </Suspense>{" "}
+      <Suspense fallback={<div aria-hidden="true" className="h-[260px] bg-black" />}>
+        <CtaFooter />
+      </Suspense>
     </main>
   );
 }
